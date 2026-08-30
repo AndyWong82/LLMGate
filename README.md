@@ -40,7 +40,7 @@
 ## 3. 主要文件介绍
 
 ```
-lesson1-7/
+LLMGate/
 ├── main.py                       # 入口：FastAPI 装配、lifespan、异常处理、并发释放中间件
 ├── config/
 │   └── models.json               # 模型注册表（必填，配置模型与 API Key 占位符）
@@ -199,7 +199,7 @@ pip install fastapi uvicorn pydantic httpx openai
 ### 5.1 开发环境（自动 reload）
 
 ```powershell
-cd d:\workshop\ai_workshop\agent_test1\lesson1-7
+cd LLMGate
 $env:DB_API_KEY = "sk-your-key"
 $env:ANTHROPIC_API_KEY = "sk-ant-your-key"
 python main.py
@@ -441,7 +441,7 @@ curl -X POST http://localhost:8000/v1/chat/completions \
 
 **运行命令**：
 ```powershell
-cd d:\workshop\ai_workshop\agent_test1\lesson1-7
+cd LLMGate
 $env:PYTHONDONTWRITEBYTECODE="1"   # 可选：避免 __pycache__ 写权限问题
 python test_api_comprehensive.py
 ```

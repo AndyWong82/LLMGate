@@ -1,0 +1,49 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+
+# ---- 虚拟环境 / 依赖 ----
+.pylibs/
+.venv/
+venv/
+env/
+
+# ---- 数据 / 日志 / 输出 ----
+data/*.db
+data/*.db-journal
+data/*.db-wal
+*.log
+*.out
+# 测试输出文件（如 reg1.txt / trace_test_out.txt 等）
+*_test_out.txt
+reg*.txt
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+*.ipynb_meta
+
+# ---- 编辑器 / IDE ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ---- 环境变量 / 密钥 ----
+.env
+.env.local
+.env.*.local
+
+# ---- 构建 / 缓存 ----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/

@@ -1,0 +1,7 @@
+{
+  "name": "greet",
+  "version": "1.0.0",
+  "description": "问候模板",
+  "template": "你好，{name}！",
+  "created_at": "2026-08-30 15:01:28"
+}

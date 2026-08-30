@@ -1,0 +1,6 @@
+{
+  "name": "default",
+  "version": "1.0.0",
+  "description": "默认对话模板，使用 {question} 占位符",
+  "template": "你是一个乐于助人的 AI 助手，请用简洁准确的中文回答。\n\n用户问题：{question}"
+}

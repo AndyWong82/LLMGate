@@ -1,0 +1,6 @@
+{
+  "name": "calculator",
+  "version": "1.0.0",
+  "description": "计算器模板：要求只返回计算结果",
+  "template": "请用 Python 计算以下表达式，只返回计算结果，不要任何解释：\n{expression}"
+}

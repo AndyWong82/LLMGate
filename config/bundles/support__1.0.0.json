@@ -1,0 +1,76 @@
+{
+  "name": "support",
+  "version": "1.0.0",
+  "description": "技术支持助手 Prompt Bundle（初版，草稿）",
+  "status": "production",
+  "template": "你是\"技术小助手\"，负责解答用户的技术问题。\n\n{% if tone == 'formal' %}请使用正式、专业的语气回复。{% else %}请使用友好语气回复。{% endif %}\n\n用户问题：{{ question }}\n\n{{ few_shot_text }}",
+  "input_schema": [
+    {
+      "name": "question",
+      "type": "string",
+      "required": true,
+      "min_length": 2,
+      "max_length": 500,
+      "min_value": null,
+      "max_value": null,
+      "pattern": null,
+      "enum": null,
+      "default": null,
+      "description": "用户问题"
+    },
+    {
+      "name": "tone",
+      "type": "string",
+      "required": false,
+      "min_length": null,
+      "max_length": null,
+      "min_value": null,
+      "max_value": null,
+      "pattern": null,
+      "enum": [
+        "formal",
+        "friendly"
+      ],
+      "default": "friendly",
+      "description": "回复语气"
+    }
+  ],
+  "few_shot": [
+    {
+      "input": {
+        "question": "如何重启服务？"
+      },
+      "output": "先停止再启动，并检查日志。",
+      "description": "基础示例"
+    }
+  ],
+  "output_json_schema": null,
+  "tool_version": null,
+  "default_model": "deepseek-chat",
+  "generation_params": {
+    "temperature": 0.7,
+    "max_tokens": 512
+  },
+  "context_budget": {
+    "total_tokens": 8192,
+    "history_ratio": 0.4,
+    "tool_result_ratio": 0.2,
+    "output_ratio": 0.2,
+    "reserved_ratio": 0.2
+  },
+  "eval_set": [],
+  "eval_thresholds": {
+    "accuracy": null,
+    "recall": null,
+    "f1": null,
+    "pass_rate": null
+  },
+  "changes": [
+    {
+      "version": "1.0.0",
+      "date": "2026-08-20",
+      "notes": "初版创建"
+    }
+  ],
+  "created_at": "2026-08-20 00:00:00"
+}

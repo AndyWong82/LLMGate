@@ -1,0 +1,122 @@
+{
+  "name": "support",
+  "version": "1.1.0",
+  "description": "技术支持助手 Prompt Bundle（生产版）",
+  "status": "test",
+  "template": "你是\"技术小助手\"，负责解答用户的技术问题，回答必须简洁准确。\n\n{% if tone == 'formal' %}请使用正式、专业的语气回复。\n{% elif tone == 'friendly' %}请使用友好、口语化的语气回复。\n{% else %}请使用中性语气回复。\n{% endif %}\n\n用户问题：{{ question }}\n\n{% if language == 'en' %}Please answer in English.\n{% endif %}\n\n以下为高质量回答示例（仅参考格式与深度）：\n{{ few_shot_text }}\n\n{% if output_schema %}如需要结构化输出，请遵循以下 JSON Schema：\n{{ output_schema }}\n{% endif %}",
+  "input_schema": [
+    {
+      "name": "question",
+      "type": "string",
+      "required": true,
+      "min_length": 2,
+      "max_length": 500,
+      "min_value": null,
+      "max_value": null,
+      "pattern": null,
+      "enum": null,
+      "default": null,
+      "description": "用户问题"
+    },
+    {
+      "name": "tone",
+      "type": "string",
+      "required": false,
+      "min_length": null,
+      "max_length": null,
+      "min_value": null,
+      "max_value": null,
+      "pattern": null,
+      "enum": [
+        "formal",
+        "friendly",
+        "neutral"
+      ],
+      "default": "neutral",
+      "description": "回复语气"
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": false,
+      "min_length": null,
+      "max_length": null,
+      "min_value": null,
+      "max_value": null,
+      "pattern": null,
+      "enum": [
+        "zh",
+        "en"
+      ],
+      "default": "zh",
+      "description": "回答语言"
+    }
+  ],
+  "few_shot": [
+    {
+      "input": {
+        "question": "如何重启服务？"
+      },
+      "output": "1) 停止进程；2) 执行 start.sh；3) 检查日志确认启动成功。",
+      "description": "基础操作类问题示例"
+    }
+  ],
+  "output_json_schema": {
+    "type": "object",
+    "properties": {
+      "answer": {
+        "type": "string"
+      },
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "answer"
+    ]
+  },
+  "tool_version": {
+    "spec_version": "1.0",
+    "tools": [
+      "knowledge_base_search"
+    ]
+  },
+  "default_model": "deepseek-chat",
+  "generation_params": {
+    "temperature": 0.3,
+    "max_tokens": 800
+  },
+  "context_budget": {
+    "total_tokens": 8192,
+    "history_ratio": 0.4,
+    "tool_result_ratio": 0.2,
+    "output_ratio": 0.2,
+    "reserved_ratio": 0.2
+  },
+  "eval_set": [
+    {
+      "id": "support-01",
+      "input": {
+        "question": "重启服务"
+      },
+      "expected": "包含重启步骤"
+    }
+  ],
+  "eval_thresholds": {
+    "accuracy": 0.9,
+    "recall": null,
+    "f1": null,
+    "pass_rate": 0.95
+  },
+  "changes": [
+    {
+      "version": "1.1.0",
+      "date": "2026-08-29",
+      "notes": "升级为生产版本；新增语气分支与输出 Schema 引用"
+    }
+  ],
+  "created_at": "2026-08-29 00:00:00"
+}

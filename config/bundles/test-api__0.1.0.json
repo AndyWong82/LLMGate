@@ -1,0 +1,43 @@
+{
+  "name": "test-api",
+  "version": "0.1.0",
+  "description": "API 创建测试",
+  "status": "draft",
+  "template": "你好 {{name}}",
+  "input_schema": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "min_length": null,
+      "max_length": null,
+      "min_value": null,
+      "max_value": null,
+      "pattern": null,
+      "enum": null,
+      "default": null,
+      "description": ""
+    }
+  ],
+  "few_shot": [],
+  "output_json_schema": null,
+  "tool_version": null,
+  "default_model": null,
+  "generation_params": {},
+  "context_budget": {
+    "total_tokens": 4096,
+    "history_ratio": 0.4,
+    "tool_result_ratio": 0.2,
+    "output_ratio": 0.2,
+    "reserved_ratio": 0.2
+  },
+  "eval_set": [],
+  "eval_thresholds": {
+    "accuracy": null,
+    "recall": null,
+    "f1": null,
+    "pass_rate": null
+  },
+  "changes": [],
+  "created_at": "2026-08-30 09:50:22"
+}
